@@ -65,24 +65,6 @@ in
     #jack.enable = true;
   };
 
-  services.tailscale = {
-    enable = true;
-    useRoutingFeatures = "both";
-    authKeyFile = "/run/secrets/tailscale_key";
-  };
-  # serve on boot
-  systemd.services.tailscale-nextcloud = {
-    description = "Serve Nextcloud backend through Tailscale";
-    enable = true;
-    after = ["network.target" "tailscaled-autoconnect.service"];
-    wants = ["network.target" "tailscaled-autoconnect.service"];
-    wantedBy = [ "multi-user.target" ];
-    serviceConfig = {
-      Type = "simple";
-      ExecStart = ''${pkgs.tailscale}/bin/tailscale serve http://127.0.0.1:11000'';
-    };
-  };
-
   # Define a user account. Don't forget to set a password with ‘passwd’.
   users.users.jyrex = {
     isNormalUser = true;
@@ -136,7 +118,6 @@ in
     mpv
     qbittorrent
     blender
-    thermald
     obsidian
     tailscale
     rclone
@@ -158,6 +139,25 @@ in
     python3
   ];
 
+  # Setup tailscale and nextcloud
+  services.tailscale = {
+    enable = true;
+    useRoutingFeatures = "both";
+    authKeyFile = "/run/secrets/tailscale_key";
+  };
+  # serve on boot
+  systemd.services.tailscale-nextcloud = {
+    description = "Serve Nextcloud backend through Tailscale";
+    enable = true;
+    after = ["network.target" "tailscaled-autoconnect.service"];
+    wants = ["network.target" "tailscaled-autoconnect.service"];
+    wantedBy = [ "multi-user.target" ];
+    serviceConfig = {
+      Type = "simple";
+      ExecStart = ''${pkgs.tailscale}/bin/tailscale serve http://127.0.0.1:11000'';
+    };
+  };
+  
   environment.etc."rclone-mnt.conf".text = ''
     [nextcloud]
     type = webdav
