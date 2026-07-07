@@ -122,6 +122,8 @@ in
     tailscale
     rclone
     ghostty
+    pciutils
+    lm_sensors # freon dependency
     # === GAMING ===
     prismlauncher
     mangohud
@@ -131,9 +133,10 @@ in
     # protonplus
     # furmark
     # === GNOME ===
+    libreoffice
     gnomeExtensions.appindicator
     gnomeExtensions.dash-to-dock
-    libreoffice
+    gnomeExtensions.freon
     # === DEV ===
     nixd
     python3
