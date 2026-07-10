@@ -122,8 +122,8 @@ in
     tailscale
     rclone
     ghostty
-    pciutils
-    lm_sensors # freon dependency
+    # === MONITORING ===
+    # pciutils
     # === GAMING ===
     prismlauncher
     mangohud
@@ -140,6 +140,7 @@ in
     # === DEV ===
     nixd
     python3
+    ollama-rocm
   ];
 
   # Setup tailscale and nextcloud
