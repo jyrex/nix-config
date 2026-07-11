@@ -141,6 +141,7 @@ in
     nixd
     python3
     ollama-rocm
+    nodejs
   ];
 
   # Setup tailscale and nextcloud
