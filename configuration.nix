@@ -123,7 +123,8 @@ in
     rclone
     ghostty
     # === MONITORING ===
-    # pciutils
+    pciutils
+    dig
     # === GAMING ===
     prismlauncher
     mangohud
@@ -142,6 +143,7 @@ in
     python3
     ollama-rocm
     nodejs
+    bun
   ];
 
   # Setup tailscale and nextcloud
