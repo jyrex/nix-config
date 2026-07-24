@@ -131,7 +131,7 @@ in
     discord
     scrcpy
     # lutris
-    # protonplus
+    protonup-qt
     # furmark
     # === GNOME ===
     libreoffice
