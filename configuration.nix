@@ -146,6 +146,11 @@ in
     bun
   ];
 
+  services.jellyfin = {
+    enable = true;
+    openFirewall = true;
+  };
+  
   # Setup tailscale and nextcloud
   services.tailscale = {
     enable = true;
