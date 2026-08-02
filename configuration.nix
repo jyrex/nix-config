@@ -2,7 +2,7 @@
 # your system.  Help is available in the configuration.nix(5) man page
 # and in the NixOS manual (accessible by running ‘nixos-help’).
 
-{ pkgs, ... }:
+{ config, pkgs, ... }:
 let
   hasIPv6Internet = true;
   StateDirectory = "dnscrypt-proxy";
@@ -122,6 +122,7 @@ in
     tailscale
     rclone
     ghostty
+    wine-staging
     # === MONITORING ===
     pciutils
     dig
@@ -157,6 +158,27 @@ in
     useRoutingFeatures = "both";
     authKeyFile = "/run/secrets/tailscale_key";
   };
+  # Native nftables Support (Modern Setup)
+  # 1. Enable the service and the firewall
+  networking.nftables.enable = true;
+  networking.firewall = {
+    enable = true;
+    # Always allow traffic from your Tailscale network
+    trustedInterfaces = [ config.services.tailscale.interfaceName ];
+    # Allow the Tailscale UDP port through the firewall
+    allowedUDPPorts = [ config.services.tailscale.port ];
+  };
+
+  # 2. Force tailscaled to use nftables (Critical for clean nftables-only systems)
+  # This avoids the "iptables-compat" translation layer issues.
+  systemd.services.tailscaled.serviceConfig.Environment = [ 
+    "TS_DEBUG_FIREWALL_MODE=nftables" 
+  ];
+
+  # 3. Optimization: Prevent systemd from waiting for network online 
+  # (Optional but recommended for faster boot with VPNs)
+  systemd.network.wait-online.enable = false; 
+  boot.initrd.systemd.network.wait-online.enable = false;
   # serve on boot
   systemd.services.tailscale-nextcloud = {
     description = "Serve Nextcloud backend through Tailscale";
@@ -222,7 +244,7 @@ in
     networkmanager.enable = true;
     networkmanager.dns = "none";
   };
-  networking.firewall.enable = true;
+  # networking.firewall.enable = true; enabled above
   networking.firewall.allowPing = true;
   # Open ports in the firewall.
   networking.firewall.allowedTCPPorts = [ 11000 ]; # for tailscale x nextcloud-aio
