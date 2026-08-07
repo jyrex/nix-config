@@ -122,7 +122,7 @@ in
     tailscale
     rclone
     ghostty
-    wine-staging
+    wineWow64Packages.stableFull
     # === MONITORING ===
     pciutils
     dig
@@ -133,6 +133,7 @@ in
     scrcpy
     # lutris
     protonup-qt
+    heroic
     # furmark
     # === GNOME ===
     libreoffice
