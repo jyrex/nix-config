@@ -147,6 +147,18 @@ in
     bun
   ];
 
+  # Self hosted photo & video
+  services.immich = {
+    enable = true;
+    port = 2283;
+    host = "0.0.0.0";
+    openFirewall = true;
+    environment.IMMICH_LOG_LEVEL = "warn";
+    mediaLocation = "/run/media/jyrex/Gameon/immich-media";
+  };
+  services.redis.servers.immich.logLevel = "warning";
+
+  # Home media
   services.jellyfin = {
     enable = true;
     openFirewall = true;
