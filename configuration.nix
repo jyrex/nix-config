@@ -21,33 +21,29 @@ in
   # Set your time zone.
   time.timeZone = "Asia/Jakarta";
 
-  # Setup desktop environment (GNOME or Plasma)
-  # GNOME
-  services.displayManager.gdm.enable = true;
-  services.desktopManager.gnome.enable = true;
-  services.gnome.gnome-online-accounts.enable = true;
-  services.gnome.core-developer-tools.enable = false;
-  services.gnome.games.enable = false;
-  environment.gnome.excludePackages = with pkgs; [
-    showtime # use mpv
-    epiphany # use firefox
-    gnome-console # use ghostty
-  ];
-  qt = {
-    enable = true;
-    platformTheme = "gnome";
-    style = "adwaita";
+  # Enable Plasma 
+  services = {
+    desktopManager.plasma6.enable = true;
+
+    # Default display manager for Plasma
+    displayManager.plasma-login-manager.enable = true;
+
+    # Optionally enable xserver
+    # xserver.enable = true;
   };
-  
-  # Select internationalisation properties.
-  i18n.defaultLocale = "en_US.UTF-8";
+  environment.plasma6.excludePackages = with pkgs.kdePackages; [
+    plasma-browser-integration # use firefox
+    konsole # use ghostty
+    elisa # use mpv
+  ];
   i18n.inputMethod = {
     enable = true;
-    type = "ibus";
-    ibus.engines = with pkgs.ibus-engines; [ 
-      # mozc
-      mozc-ut
+    type = "fcitx5";
+    fcitx5.addons = with pkgs; [ 
+      # fcitx5-mozc
+      fcitx5-mozc-ut
     ];
+    fcitx5.waylandFrontend = true;
   };
 
   # Enable CUPS to print documents.
@@ -136,29 +132,33 @@ in
     protonup-qt
     heroic
     # furmark
-    # === GNOME ===
-    libreoffice
-    gnomeExtensions.appindicator
-    gnomeExtensions.dash-to-dock
-    gnomeExtensions.freon
+    # === office ===
+    libreoffice-qt # kde
+    # libreoffice # gnome
     # === DEV ===
     nixd
     python3
     ollama-rocm
     nodejs
     bun
+    # === GNOME ===
+    # removed:cpu-spike
+    # gnomeExtensions.appindicator
+    # gnomeExtensions.dash-to-dock
+    # gnomeExtensions.freon
   ];
 
+  # removed:cpu-spike
   # Self hosted photo & video
-  services.immich = {
-    enable = true;
-    port = 2283;
-    host = "0.0.0.0";
-    openFirewall = true;
-    environment.IMMICH_LOG_LEVEL = "warn";
-    mediaLocation = "/run/media/jyrex/Gameon/immich-media";
-  };
-  services.redis.servers.immich.logLevel = "warning";
+  # services.immich = {
+  #   enable = true;
+  #   port = 2283;
+  #   host = "0.0.0.0";
+  #   openFirewall = true;
+  #   environment.IMMICH_LOG_LEVEL = "warn";
+  #   mediaLocation = "/run/media/jyrex/Gameon/immich-media";
+  # };
+  # services.redis.servers.immich.logLevel = "warning";
 
   # Home media
   services.jellyfin = {
