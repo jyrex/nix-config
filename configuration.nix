@@ -133,19 +133,13 @@ in
     heroic
     # furmark
     # === office ===
-    libreoffice-qt # kde
-    # libreoffice # gnome
+    libreoffice-qt
     # === DEV ===
     nixd
     python3
     ollama-rocm
     nodejs
     bun
-    # === GNOME ===
-    # removed:cpu-spike
-    # gnomeExtensions.appindicator
-    # gnomeExtensions.dash-to-dock
-    # gnomeExtensions.freon
   ];
 
   # removed:cpu-spike
@@ -163,7 +157,12 @@ in
   # Home media
   services.jellyfin = {
     enable = true;
-    openFirewall = true;
+    openFirewall = true;   
+    hardwareAcceleration = {            
+      enable = true;
+      type = "nvenc";
+      device = "/dev/dri/by-path/pci-0000:03:00.0-render";
+    };
   };
   
   # Setup tailscale and nextcloud
