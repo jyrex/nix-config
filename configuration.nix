@@ -136,6 +136,8 @@ in
     libreoffice-qt
     # === DEV ===
     nixd
+    nvd # diffing nixos generations
+    niv # depman
     python3
     godot
     # ollama-rocm
