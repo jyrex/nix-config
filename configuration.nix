@@ -14,7 +14,7 @@ in
     ];
   
   # Bootloader.
-  # boot.kernelPackages = pkgs.linuxPackages_latest;
+  boot.kernelPackages = pkgs.linuxPackages_latest; # use latest stable kernel instead of lts
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
@@ -137,9 +137,10 @@ in
     # === DEV ===
     nixd
     python3
-    ollama-rocm
-    nodejs
-    bun
+    godot
+    # ollama-rocm
+    # nodejs
+    # bun
   ];
 
   # removed:cpu-spike
