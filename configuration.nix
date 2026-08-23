@@ -119,7 +119,7 @@ in
     rclone
     ghostty
     chromium
-    wineWow64Packages.stableFull
+    wineWow64Packages.stagingFull
     # === MONITORING ===
     pciutils
     dig
