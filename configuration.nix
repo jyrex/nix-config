@@ -18,6 +18,14 @@ in
   boot.loader.systemd-boot.enable = true;
   boot.loader.efi.canTouchEfiVariables = true;
 
+  # enable gpu accel
+  hardware.graphics = {
+    enable = true;
+    enable32Bit = true;
+  };
+  hardware.amdgpu.opencl.enable = true;
+  hardware.amdgpu.initrd.enable = true;
+
   # Set your time zone.
   time.timeZone = "Asia/Jakarta";
 
@@ -120,6 +128,7 @@ in
     ghostty
     chromium
     wineWow64Packages.stagingFull
+    p7zip
     # === MONITORING ===
     pciutils
     dig
@@ -140,22 +149,14 @@ in
     niv # depman
     python3
     godot
+    dbeaver-bin
+    davinci-resolve
     # ollama-rocm
     # nodejs
     # bun
   ];
-
-  # removed:cpu-spike
-  # Self hosted photo & video
-  # services.immich = {
-  #   enable = true;
-  #   port = 2283;
-  #   host = "0.0.0.0";
-  #   openFirewall = true;
-  #   environment.IMMICH_LOG_LEVEL = "warn";
-  #   mediaLocation = "/run/media/jyrex/Gameon/immich-media";
-  # };
-  # services.redis.servers.immich.logLevel = "warning";
+  
+  programs.appimage.enable = true;
 
   # Home media
   services.jellyfin = {
