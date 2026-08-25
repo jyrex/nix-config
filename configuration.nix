@@ -145,7 +145,7 @@ in
     libreoffice-qt
     # === DEV ===
     nixd
-    nvd # diffing nixos generations
+    nvd # diffing nixos generations in /nix/var/nix/profiles/ USAGE: nvd diff
     niv # depman
     python3
     godot
