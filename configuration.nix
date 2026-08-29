@@ -4,6 +4,7 @@
 
 { config, pkgs, ... }:
 let
+  # dnscrypt
   hasIPv6Internet = true;
   StateDirectory = "dnscrypt-proxy";
 in
@@ -115,6 +116,7 @@ in
   # List packages installed in system profile. To search, run:
   # $ nix search wget
   environment.systemPackages = with pkgs; [
+    kdePackages.kcalc
     vim # Do not forget to add an editor to edit configuration.nix! The Nano editor is also installed by default.
     wget
     git
@@ -127,6 +129,7 @@ in
     rclone
     ghostty
     chromium
+    librewolf
     wineWow64Packages.stagingFull
     p7zip
     # === MONITORING ===
@@ -140,6 +143,8 @@ in
     # lutris
     protonup-qt
     heroic
+    rpcs3
+    xenia-canary
     # furmark
     # === office ===
     libreoffice-qt
@@ -151,13 +156,17 @@ in
     godot
     dbeaver-bin
     davinci-resolve
-    # ollama-rocm
+    ollama-rocm
     # nodejs
     # bun
   ];
   
-  programs.appimage.enable = true;
-
+  # Run appimage in NixOS
+  programs.appimage = {
+    enable = true;
+    binfmt = true;
+  };
+  
   # Home media
   services.jellyfin = {
     enable = true;
@@ -185,13 +194,11 @@ in
     # Allow the Tailscale UDP port through the firewall
     allowedUDPPorts = [ config.services.tailscale.port ];
   };
-
   # 2. Force tailscaled to use nftables (Critical for clean nftables-only systems)
   # This avoids the "iptables-compat" translation layer issues.
   systemd.services.tailscaled.serviceConfig.Environment = [ 
     "TS_DEBUG_FIREWALL_MODE=nftables" 
   ];
-
   # 3. Optimization: Prevent systemd from waiting for network online 
   # (Optional but recommended for faster boot with VPNs)
   systemd.network.wait-online.enable = false; 
@@ -209,6 +216,7 @@ in
     };
   };
   
+  # mount nextcloud to FS
   environment.etc."rclone-mnt.conf".text = ''
     [nextcloud]
     type = webdav
@@ -217,7 +225,6 @@ in
     user = jyrex
     pass = LMw473C7z_G7oj8kT2F4udJzQKlMBJayHUTJYnD3JDv-PoKj4sT4
   '';
-
   fileSystems."/run/media/jyrex/Gameon/nextcloud-jyrex" = {
     device = "nextcloud:";
     fsType = "rclone";
